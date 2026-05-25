@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Language Translator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="translator" aria-labelledby="app-title">
+        <header class="translator__header">
+          <div>
+            <p class="eyebrow">Translation Tool</p>
+            <h1 id="app-title">Translate text instantly</h1>
+          </div>
+          <button class="icon-button" id="swapButton" type="button" title="Swap languages" aria-label="Swap source and target languages">
+            <span aria-hidden="true">⇄</span>
+          </button>
+        </header>
+
+        <form class="translator__form" id="translatorForm">
+          <div class="language-row">
+            <label>
+              <span>From</span>
+              <select id="sourceLanguage" name="sourceLanguage"></select>
+            </label>
+            <label>
+              <span>To</span>
+              <select id="targetLanguage" name="targetLanguage"></select>
+            </label>
+          </div>
+
+          <div class="panels">
+            <label class="panel">
+              <span>Enter text</span>
+              <textarea id="sourceText" name="sourceText" rows="10" maxlength="500" placeholder="Type or paste text here"></textarea>
+              <small id="characterCount">0 / 500</small>
+            </label>
+
+            <section class="panel panel--result" aria-live="polite">
+              <div class="panel__topline">
+                <span>Translation</span>
+                <div class="actions">
+                  <button id="speakButton" type="button" title="Speak translation" aria-label="Speak translated text" disabled>
+                    <span aria-hidden="true">🔊</span>
+                  </button>
+                  <button id="copyButton" type="button" title="Copy translation" aria-label="Copy translated text" disabled>
+                    <span aria-hidden="true">⧉</span>
+                  </button>
+                </div>
+              </div>
+              <output id="translatedText" class="translated-text">Your translation will appear here.</output>
+            </section>
+          </div>
+
+          <div class="form-footer">
+            <p id="statusMessage" role="status"></p>
+            <button class="primary-button" id="translateButton" type="submit">Translate</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
